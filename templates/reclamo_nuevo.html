@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center text-success mb-4">Registrar Nuevo Reclamo</h2>
+
+<form method="POST" class="mx-auto" style="max-width: 550px;">
+  <div class="mb-3">
+    <label class="form-label">Nombre</label>
+    <input type="text" name="nombre" class="form-control shadow-sm" placeholder="Tu nombre completo" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Correo electrónico</label>
+    <input type="email" name="correo" class="form-control shadow-sm" placeholder="ejemplo@upea.bo" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Asunto</label>
+    <input type="text" name="asunto" class="form-control shadow-sm" placeholder="Título del reclamo" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Descripción</label>
+    <textarea name="descripcion" class="form-control shadow-sm" rows="4" placeholder="Describe tu reclamo con detalle..." required></textarea>
+  </div>
+
+  <button type="submit" class="btn btn-success w-100 shadow-sm fw-bold">Enviar Reclamo</button>
+</form>
+{% endblock %}

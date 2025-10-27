@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center text-dark mb-4">Panel de Administración</h2>
+
+{% for r in reclamos %}
+<div class="card mb-4 shadow-sm border-0">
+  <div class="card-header bg-primary text-white">
+    <h5 class="mb-0">{{ r['asunto'] }}</h5>
+  </div>
+  <div class="card-body">
+    <p><b>Usuario:</b> {{ r['nombre'] }} | <b>Correo:</b> {{ r['correo'] }}</p>
+    <p><b>Descripción:</b> {{ r['descripcion'] }}</p>
+    <p><b>Fecha:</b> {{ r['fecha'] }}</p>
+    <p>
+      <b>Estado:</b> 
+      {% if r['estado'] == 'resuelto' %}
+        <span class="badge bg-success">Resuelto</span>
+      {% else %}
+        <span class="badge bg-warning text-dark">Pendiente</span>
+      {% endif %}
+    </p>
+    <form action="{{ url_for('responder', id=r['id']) }}" method="post" class="mt-3">
+        <div class="input-group">
+            <textarea name="respuesta" class="form-control" placeholder="Escribe tu respuesta..." required></textarea>
+            <button class="btn btn-outline-primary" type="submit">Responder</button>
+        </div>
+    </form>
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

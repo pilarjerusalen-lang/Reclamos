@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center text-primary mb-4">Lista de Reclamos</h2>
+
+<div class="table-responsive">
+  <table class="table table-bordered text-center align-middle table-hover">
+      <thead class="table-info">
+          <tr>
+              <th>ID</th>
+              <th>Asunto</th>
+              <th>Estado</th>
+              <th>Fecha</th>
+          </tr>
+      </thead>
+      <tbody>
+          {% for r in reclamos %}
+          <tr>
+              <td class="fw-bold">{{ r['id'] }}</td>
+              <td>{{ r['asunto'] }}</td>
+              <td>
+                  {% if r['estado'] == 'resuelto' %}
+                      <span class="badge bg-success">Resuelto</span>
+                  {% else %}
+                      <span class="badge bg-warning text-dark">Pendiente</span>
+                  {% endif %}
+              </td>
+              <td>{{ r['fecha'] }}</td>
+          </tr>
+          {% endfor %}
+      </tbody>
+  </table>
+</div>
+{% endblock %}
